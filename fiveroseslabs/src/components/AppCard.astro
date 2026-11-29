@@ -1,0 +1,176 @@
+---
+import type { App } from "../data/apps";
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+---
+
+<article class="card">
+  <div class="head">
+    <h3>{app.name}</h3>
+    <span class:list={["status", app.status.toLowerCase().replace(/\s+/g, "-")]}>
+      {app.status}
+    </span>
+  </div>
+
+  <p class="tagline">{app.tagline}</p>
+  <p class="desc">{app.description}</p>
+
+  {app.tags && app.tags.length > 0 && (
+    <ul class="tags">
+      {app.tags.map((tag) => <li>{tag}</li>)}
+    </ul>
+  )}
+
+  <div class="links">
+    <a class="btn" href={app.repo} target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+        ></path>
+      </svg>
+      View on GitHub
+    </a>
+    {app.url && (
+      <a class="btn ghost" href={app.url} target="_blank" rel="noopener noreferrer">
+        Open app
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.15s ease, background 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .card:hover {
+    background: var(--surface-hover);
+    border-color: #3d3347;
+    transform: translateY(-2px);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .status {
+    flex: none;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .status.planned {
+    color: #c3a6ff;
+    border-color: #3a2d55;
+    background: #1a1426;
+  }
+
+  .status.in-development {
+    color: #f5c86b;
+    border-color: #4a3a1c;
+    background: #241c0e;
+  }
+
+  .status.beta {
+    color: #8fc8ff;
+    border-color: #1e3a52;
+    background: #0e1c26;
+  }
+
+  .status.live {
+    color: #7ee2a8;
+    border-color: #1c4630;
+    background: #0d2118;
+  }
+
+  .tagline {
+    margin: 0;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tags li {
+    font-size: 0.72rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 7px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 9px;
+    background: var(--rose);
+    color: #fff;
+    border: 1px solid transparent;
+  }
+
+  .btn:hover {
+    background: #ef5a8c;
+    color: #fff;
+  }
+
+  .btn.ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .btn.ghost:hover {
+    border-color: #4b3f57;
+  }
+</style>

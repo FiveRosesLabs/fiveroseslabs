@@ -1,0 +1,189 @@
+---
+import Base from "../layouts/Base.astro";
+import AppCard from "../components/AppCard.astro";
+import { apps } from "../data/apps";
+
+const year = new Date().getFullYear();
+---
+
+<Base
+  title="Five Roses Labs — Apps in development"
+  description="Five Roses Labs builds small, focused software. Browse the apps currently in development, each with its source on GitHub."
+>
+  <header class="hero">
+    <div class="wrap">
+      <div class="mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <h1>Five Roses Labs</h1>
+      <p class="lede">
+        A small lab building focused software. Every app below is developed in
+        the open — the source lives on GitHub.
+      </p>
+      <div class="hero-links">
+        <a class="cta" href="#apps">Browse apps</a>
+        <a class="cta ghost" href="https://github.com/FiveRosesLabs" target="_blank" rel="noopener noreferrer">
+          GitHub profile
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="apps">
+    <div class="section-head">
+      <h2>Apps</h2>
+      <span class="count">{apps.length} {apps.length === 1 ? "project" : "projects"}</span>
+    </div>
+
+    <div class="grid">
+      {apps.map((app) => <AppCard app={app} />)}
+    </div>
+
+    <p class="more">
+      More experiments in the pipeline. Follow along on
+      <a href="https://github.com/FiveRosesLabs" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© {year} Five Roses Labs</span>
+      <a href="mailto:feedback@ironlabs.fiveroseslabs.com">feedback@ironlabs.fiveroseslabs.com</a>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .hero {
+    padding: 96px 0 64px;
+    background: radial-gradient(
+        900px 380px at 20% -10%,
+        rgba(224, 69, 123, 0.18),
+        transparent 70%
+      ),
+      radial-gradient(700px 320px at 90% 0%, rgba(120, 90, 200, 0.14), transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mark {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .mark span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--rose);
+    opacity: 0.85;
+  }
+
+  .mark span:nth-child(2) {
+    opacity: 0.7;
+  }
+  .mark span:nth-child(3) {
+    opacity: 0.55;
+  }
+  .mark span:nth-child(4) {
+    opacity: 0.4;
+  }
+  .mark span:nth-child(5) {
+    opacity: 0.25;
+  }
+
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .cta {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    background: var(--rose);
+    color: #fff;
+    border: 1px solid transparent;
+  }
+
+  .cta:hover {
+    background: #ef5a8c;
+    color: #fff;
+  }
+
+  .cta.ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  .cta.ghost:hover {
+    border-color: #4b3f57;
+  }
+
+  main {
+    padding: 56px 24px 72px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+  }
+
+  .count {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .more {
+    margin: 32px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
